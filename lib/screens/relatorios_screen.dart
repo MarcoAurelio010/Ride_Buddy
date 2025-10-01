@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class RelatoriosScreen extends StatelessWidget {
-  const RelatoriosScreen({Key? key}) : super(key: key);
+  const RelatoriosScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

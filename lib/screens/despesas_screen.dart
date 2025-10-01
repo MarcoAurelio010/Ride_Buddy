@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:ride_buddy_flutter/widgets/button_navigation.dart';
 import 'package:ride_buddy_flutter/widgets/header.dart';
+import 'package:ride_buddy_flutter/models/despesa.dart';
 
 class DespesasScreen extends StatefulWidget {
   const DespesasScreen({super.key});
@@ -11,81 +12,81 @@ class DespesasScreen extends StatefulWidget {
 }
 
 class _DespesasScreenState extends State<DespesasScreen> {
-  final List<Map<String, dynamic>> _despesas = [
-    {
-      'categoria': 'Combustível',
-      'valor': 145.50,
-      'data': DateTime(2025, 9, 10),
-      'formaPagamento': 'Cartão de débito',
-      'observacoes': 'Abastecimento no Posto Shell - Centro',
-    },
-    {
-      'categoria': 'Manutenção',
-      'valor': 270.00,
-      'data': DateTime(2025, 9, 5),
-      'formaPagamento': 'Pix',
-      'observacoes': 'Troca de óleo na AutoCenter Bragança Paulista',
-    },
-    {
-      'categoria': 'Estacionamento',
-      'valor': 35.00,
-      'data': DateTime(2025, 9, 12),
-      'formaPagamento': 'Dinheiro',
-      'observacoes': 'Estacionamento no Shopping Bragança Garden',
-    },
-    {
-      'categoria': 'Alimentação',
-      'valor': 60.90,
-      'data': DateTime(2025, 9, 11),
-      'formaPagamento': 'Cartão de crédito',
-      'observacoes': 'Almoço com cliente no Restaurante Dona Chica',
-    },
-    {
-      'categoria': 'Manutenção',
-      'valor': 850.00,
-      'data': DateTime(2025, 9, 3),
-      'formaPagamento': 'Pix',
-      'observacoes': 'Troca de pneus dianteiros na Pneus Bragança',
-    },
-    {
-      'categoria': 'Combustível',
-      'valor': 130.00,
-      'data': DateTime(2025, 9, 15),
-      'formaPagamento': 'Cartão de crédito',
-      'observacoes': 'Abastecimento no Posto Ipiranga - Jardim do Lago',
-    },
-    {
-      'categoria': 'Estacionamento',
-      'valor': 45.00,
-      'data': DateTime(2025, 9, 16),
-      'formaPagamento': 'Dinheiro',
-      'observacoes': 'Estacionamento próximo ao Terminal Rodoviário',
-    },
-    {
-      'categoria': 'Alimentação',
-      'valor': 23.50,
-      'data': DateTime(2025, 9, 14),
-      'formaPagamento': 'Dinheiro',
-      'observacoes': 'Lanche rápido na Lanchonete McDonald\'s - Centro',
-    },
-    {
-      'categoria': 'Manutenção',
-      'valor': 50.00,
-      'data': DateTime(2025, 9, 13),
-      'formaPagamento': 'Pix',
-      'observacoes': 'Lavagem completa no Lava Rápido Bragança Paulista',
-    },
-    {
-      'categoria': 'Combustível',
-      'valor': 140.00,
-      'data': DateTime(2025, 9, 18),
-      'formaPagamento': 'Cartão de débito',
-      'observacoes': 'Abastecimento no Posto Petrobras - Centro',
-    },
+  final List<Despesa> _despesas = [
+    Despesa(
+      categoria: 'Combustível',
+      valor: 145.50,
+      data: DateTime(2025, 9, 10),
+      formaPagamento: 'Cartão de débito',
+      observacoes: 'Abastecimento no Posto Shell - Centro',
+    ),
+    Despesa(
+      categoria: 'Manutenção',
+      valor: 270.00,
+      data: DateTime(2025, 9, 5),
+      formaPagamento: 'Pix',
+      observacoes: 'Troca de óleo na AutoCenter Bragança Paulista',
+    ),
+    Despesa(
+      categoria: 'Estacionamento',
+      valor: 35.00,
+      data: DateTime(2025, 9, 12),
+      formaPagamento: 'Dinheiro',
+      observacoes: 'Estacionamento no Shopping Bragança Garden',
+    ),
+    Despesa(
+      categoria: 'Alimentação',
+      valor: 60.90,
+      data: DateTime(2025, 9, 11),
+      formaPagamento: 'Cartão de crédito',
+      observacoes: 'Almoço com cliente no Restaurante Dona Chica',
+    ),
+    Despesa(
+      categoria: 'Manutenção',
+      valor: 850.00,
+      data: DateTime(2025, 9, 3),
+      formaPagamento: 'Pix',
+      observacoes: 'Troca de pneus dianteiros na Pneus Bragança',
+    ),
+    Despesa(
+      categoria: 'Combustível',
+      valor: 130.00,
+      data: DateTime(2025, 9, 15),
+      formaPagamento: 'Cartão de crédito',
+      observacoes: 'Abastecimento no Posto Ipiranga - Jardim do Lago',
+    ),
+    Despesa(
+      categoria: 'Estacionamento',
+      valor: 45.00,
+      data: DateTime(2025, 9, 16),
+      formaPagamento: 'Dinheiro',
+      observacoes: 'Estacionamento próximo ao Terminal Rodoviário',
+    ),
+    Despesa(
+      categoria: 'Alimentação',
+      valor: 23.50,
+      data: DateTime(2025, 9, 14),
+      formaPagamento: 'Dinheiro',
+      observacoes: 'Lanche rápido na Lanchonete McDonald\'s - Centro',
+    ),
+    Despesa(
+      categoria: 'Manutenção',
+      valor: 50.00,
+      data: DateTime(2025, 9, 13),
+      formaPagamento: 'Pix',
+      observacoes: 'Lavagem completa no Lava Rápido Bragança Paulista',
+    ),
+    Despesa(
+      categoria: 'Combustível',
+      valor: 140.00,
+      data: DateTime(2025, 9, 18),
+      formaPagamento: 'Cartão de débito',
+      observacoes: 'Abastecimento no Posto Petrobras - Centro',
+    ),
   ];
 
   double get total =>
-      _despesas.fold(0, (sum, item) => sum + (item['valor'] as double));
+      _despesas.fold(0, (sum, item) => sum + item.valor);
 
   final List<String> categorias = [
     'Combustível',
@@ -146,7 +147,7 @@ class _DespesasScreenState extends State<DespesasScreen> {
 
                     // Categoria
                     DropdownButtonFormField<String>(
-                      value: categoria,
+                      initialValue: categoria,
                       decoration: InputDecoration(
                         hintText: 'Categoria',
                         filled: true,
@@ -226,7 +227,7 @@ class _DespesasScreenState extends State<DespesasScreen> {
 
                     // Forma de pagamento
                     DropdownButtonFormField<String>(
-                      value: formaPagamento,
+                      initialValue: formaPagamento,
                       decoration: InputDecoration(
                         hintText: 'Forma de pagamento',
                         filled: true,
@@ -316,13 +317,15 @@ class _DespesasScreenState extends State<DespesasScreen> {
                               }
 
                               setState(() {
-                                _despesas.add({
-                                  'categoria': categoria,
-                                  'valor': valorDouble,
-                                  'data': data,
-                                  'formaPagamento': formaPagamento,
-                                  'observacoes': observacoes,
-                                });
+                                _despesas.add(
+                                  Despesa(
+                                  categoria: categoria!,
+                                  valor: valorDouble,
+                                  data: data!,
+                                  formaPagamento: formaPagamento!,
+                                  observacoes: observacoes,
+                                  ),
+                                );
                               });
                               Navigator.pop(context);
                             },
@@ -370,14 +373,15 @@ class _DespesasScreenState extends State<DespesasScreen> {
           final item = _despesas[index];
           return ListTile(
             contentPadding: EdgeInsets.symmetric(vertical: 8),
-            title: Text(item['categoria']),
+            title: Text(item.categoria),
             subtitle: Text(
-              'Data: ${DateFormat('dd/MM/yyyy').format(item['data'])}\n'
-              'Forma: ${item['formaPagamento']}${item['observacoes'].isNotEmpty ? "\nObs: ${item['observacoes']}" : ""}',
+              'Data: ${DateFormat('dd/MM/yyyy').format(item.data)}\n'
+              'Forma: ${item.formaPagamento}${item.observacoes.isNotEmpty ? "\nObs: ${item.observacoes}" : ""}',
             ),
-            trailing: Text('R\$ ${item['valor'].toStringAsFixed(2)}'),
+            trailing: Text('R\$ ${item.valor.toStringAsFixed(2)}'),
           );
         },
+
       ),
       bottomNavigationBar: ButtonNavigation(
         total: total,
